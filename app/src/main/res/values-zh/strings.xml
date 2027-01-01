@@ -2,7 +2,7 @@
 <resources>
     <string name="sign_in_again">重新登录</string>
     <string name="kick_session_recovery">Kick 无法验证你的会话。请重新登录以同步关注列表并查看谁正在直播。</string>
-    <string name="app_name" translatable="true">Xtra Kick</string>
+    <string name="app_name" translatable="false">Xtra Kick</string>
     <string name="notification_downloads_channel_id" translatable="false">xtra_downloads_channel</string>
     <string name="notification_live_channel_id" translatable="false">xtra_live_channel</string>
     <string name="notification_playback_channel_id" translatable="false">xtra_playback_channel</string>
