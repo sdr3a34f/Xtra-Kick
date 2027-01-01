@@ -1,0 +1,51 @@
+name: Simple Build
+
+# Builds an installable APK with no secrets needed.
+# Run from the Actions tab: Simple Build -> Run workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+    - name: Checkout sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+    - name: Setup Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+    - name: Ensure Android SDK platform is installed
+      run: test -f "$ANDROID_HOME/platforms/android-37.1/android.jar" || sdkmanager 'platforms;android-37.1'
+
+    - name: Build APK
+      run: ./gradlew :app:assembleDebug -PNORMAL_DEBUG_PACKAGE=true -PTARGET_ABI=arm64-v8a,armeabi-v7a --parallel
+
+    - name: Rename APK
+      run: |
+        APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
+        cp "$APK" xtra.apk
+
+    - name: Upload APK as artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: xtra-apk
+        path: xtra.apk
+
+    - name: Publish to Releases
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release delete simple-latest --yes --cleanup-tag || true
+        gh release create simple-latest xtra.apk --title "xtra" --notes "Simple build"
