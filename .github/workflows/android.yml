@@ -40,8 +40,47 @@ jobs:
     with:
       profile: release
 
+  debug-build:
+    if: inputs.publish == false && toJSON(github.event.repository.private) == 'false'
+    name: Build installable debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+    - name: Checkout sources
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        persist-credentials: false
+    - name: Setup Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      with:
+        cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+        gradle-home-cache-includes: caches/modules-2
+    - name: Ensure Android SDK platform is installed
+      run: test -f "$ANDROID_HOME/platforms/android-37.1/android.jar" || sdkmanager 'platforms;android-37.1'
+    - name: Build debug APK
+      run: ./gradlew :app:assembleDebug --build-cache --parallel
+    - name: Verify debug APK signature
+      run: |
+        APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -r | head -1)
+        "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
+    - name: Upload compiled debug APK
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: debug-apk-${{ github.sha }}-${{ github.run_attempt }}
+        path: app/build/outputs/apk/debug/app-debug.apk
+        retention-days: 1
+        if-no-files-found: error
+
   build:
-    if: toJSON(github.event.repository.private) == 'false'
+    if: inputs.publish && toJSON(github.event.repository.private) == 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
