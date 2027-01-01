@@ -179,7 +179,6 @@
     <string name="chat_clearmsg_generic">消息已删除。</string>
     <string name="chat_first">首次发言</string>
     <string name="chat_reward">频道积分兑换</string>
-    <string name="chat_reward_input_required_abbreviation" translatable="false">Aa</string>
     <string name="always">始终</string>
     <string name="local">本地</string>
     <string name="days">天</string>
