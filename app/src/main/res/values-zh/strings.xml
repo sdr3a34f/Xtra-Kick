@@ -1266,6 +1266,7 @@
     <string name="app_language">应用语言</string>
     <string name="language_system_default">跟随系统</string>
     <string name="language_english" translatable="false">English</string>
+    <string name="language_chinese">中文</string>
     <string name="language_spanish" translatable="false">Español</string>
     <string name="language_portuguese_brazil" translatable="false">Português (Brasil)</string>
     <string name="language_german" translatable="false">Deutsch</string>
