@@ -250,7 +250,7 @@ android {
     }
     androidResources {
         generateLocaleConfig = true
-        localeFilters += listOf("en", "de", "es", "pt-rBR", "tr")
+        localeFilters += listOf("en", "zh")
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
