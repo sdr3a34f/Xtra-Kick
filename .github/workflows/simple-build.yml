@@ -35,17 +35,17 @@ jobs:
     - name: Rename APK
       run: |
         APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
-        cp "$APK" xtra.apk
+        cp "$APK" xtra-kick.apk
 
     - name: Upload APK as artifact
       uses: actions/upload-artifact@v4
       with:
         name: xtra-apk
-        path: xtra.apk
+        path: xtra-kick.apk
 
     - name: Publish to Releases
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
         gh release delete simple-latest --yes --cleanup-tag || true
-        gh release create simple-latest xtra.apk --title "xtra" --notes "Simple build"
+        gh release create simple-latest xtra-kick.apk --title "xtra-kick" --notes "Simple build"
