@@ -217,7 +217,6 @@
     <string name="chat_identity_loading">正在加载聊天身份…</string>
     <string name="chat_identity_load_failed">无法加载此频道的聊天身份。</string>
     <string name="chat_identity_preview_sample">大家好！</string>
-    <string name="chat_identity_preview_format" translatable="false">: %1$s</string>
     <string name="chat_identity_default_username">你</string>
     <string name="chat_identity_color_title">用户名颜色</string>
     <string name="chat_identity_badges_title">徽章</string>
@@ -818,7 +817,6 @@
     <string name="reward_auto_claim">自动领取 Kick 奖励</string>
     <string name="reward_auto_claim_summary">自动领取每日奖励和已完成的掉宝，需在应用内登录 kick.com。</string>
     <string name="reward_claim_notifications">通知已领取的奖励</string>
-    <string name="reward_claim_channel_id" translatable="false">reward_claims</string>
     <string name="reward_claim_channel_title">奖励领取</string>
     <string name="reward_claim_daily_title">已领取每日奖励</string>
     <string name="reward_claim_drops_title">已领取掉宝</string>
@@ -866,7 +864,6 @@
     <string name="channel_stv_emote">频道 7TV 表情</string>
     <string name="global_stv_emote">全局 7TV 表情</string>
     <string name="show_name_paints">显示 7TV 昵称彩绘</string>
-    <string name="api_kick" translatable="false">Kick</string>
     <string name="kick_oauth_not_configured">未配置 Kick 登录，请在构建配置中设置 KICK_CLIENT_ID 和 KICK_OAUTH_BACKEND_BASE_URL。</string>
     <string name="kick_oauth_scope_missing">Kick 登录需要权限范围：user:read 和 chat:write。</string>
     <string name="kick_oauth_user_missing">无法加载你的 Kick 账号，请重试。</string>
@@ -1154,7 +1151,6 @@
     <string name="show_video_stats">显示视频统计信息</string>
     <string name="hide_video_stats">隐藏视频统计信息</string>
     <string name="video_stats">视频统计信息</string>
-    <string name="stat_separator" translatable="false">|</string>
     <string name="video_stats_copied">视频统计信息已复制到剪贴板</string>
     <string name="video_stats_toggle_compact">切换紧凑视图</string>
     <string name="video_stats_toggle_opacity">切换透明度</string>
@@ -1260,12 +1256,7 @@
     <string name="language">语言</string>
     <string name="app_language">应用语言</string>
     <string name="language_system_default">跟随系统</string>
-    <string name="language_english" translatable="false">English</string>
     <string name="language_chinese">中文</string>
-    <string name="language_spanish" translatable="false">Español</string>
-    <string name="language_portuguese_brazil" translatable="false">Português (Brasil)</string>
-    <string name="language_german" translatable="false">Deutsch</string>
-    <string name="language_turkish" translatable="false">Türkçe</string>
     <string name="emote_section_recent">最近使用</string>
     <string name="emote_recent_clear">清除</string>
     <string name="emote_recent_clear_title">清除最近使用的表情？</string>
@@ -1425,8 +1416,6 @@
     <string name="login_expired">此登录链接已失效，请重新开始登录。</string>
     <string name="update_verifying">正在校验更新…</string>
     <string name="update_preparing_install">正在准备安装…</string>
-    <string name="scrolling_value" translatable="false">%1$s  ·  %2$d%3$s</string>
-    <string name="scrolling_chat" translatable="false">Danmaku</string>
     <string name="scrolling_summary">在视频上方显示从右向左滚动的消息</string>
     <string name="scrolling_enabled">在视频上方显示</string>
     <string name="scrolling_speed">滚动速度</string>
