@@ -2,7 +2,7 @@
 <resources>
     <string name="sign_in_again">重新登录</string>
     <string name="kick_session_recovery">Kick 无法验证你的会话。请重新登录以同步关注列表并查看谁正在直播。</string>
-    <string name="games">游戏</string>
+    <string name="games">分类</string>
     <string name="popular">热门</string>
     <string name="following">关注</string>
     <string name="downloads">下载</string>
