@@ -836,6 +836,9 @@
     <string name="event_reward_ends">活动将于 %s 结束</string>
     <string name="daily_reward_winner">每日奖励获奖者</string>
     <string name="daily_reward_rarity">%s 奖励</string>
+    <plurals name="daily_reward_streak">
+        <item quantity="other">已连续 %d 天</item>
+    </plurals>
     <string name="sleep_timer_time_picker">睡眠定时器使用 Material 时间选择器</string>
     <string name="stop_sleep_timer_message">结束睡眠定时器？</string>
     <string name="enable_notifications">启用通知</string>

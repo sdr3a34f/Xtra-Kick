@@ -688,6 +688,7 @@ class NetworkOptimizationsTest {
             val request = chain.request()
             // Simulate concurrent kick.com response rotating kick_session mid-sync.
             cookies.setCookie("https://kick.com", "kick_session=rotated-${System.nanoTime()}")
+            cookies.flush()
             val body = when (request.url.encodedPath) {
                 "/api/v1/user" -> {
                     userCalls.incrementAndGet()
@@ -710,8 +711,10 @@ class NetworkOptimizationsTest {
                 .putString(AppConstants.KICK_USER_ID, "999")
                 .commit()
             cookies.removeAllCookies(null)
+            cookies.flush()
             cookies.setCookie("https://kick.com", "session_token=stable-follow-token")
             cookies.setCookie("https://kick.com", "kick_session=initial-sess")
+            cookies.flush()
             val repo = KickRepository(
                 context, client, null, executor, json,
                 AuthRepository(null, null, executor, client, json), KickOfficialApiClient(context, client, json),
@@ -727,6 +730,7 @@ class NetworkOptimizationsTest {
         } finally {
             context.tokenPrefs().edit().clear().commit()
             CookieManager.getInstance().removeAllCookies(null)
+            CookieManager.getInstance().flush()
             client.connectionPool.evictAll()
             client.dispatcher.executorService.shutdownNow()
             executor.shutdownNow()
